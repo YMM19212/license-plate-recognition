@@ -1,0 +1,8 @@
+img_height: 48
+img_width: 160
+train_label: outputs/crops/train_labels.txt
+val_label: outputs/crops/val_labels.txt
+test_label: outputs/crops/test_labels.txt
+num_workers: 4
+augment: true
+

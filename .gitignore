@@ -1,0 +1,29 @@
+.DS_Store
+.python-version
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+
+# IDE and notebook artifacts
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# Training artifacts and generated reports
+dataset/
+outputs/
+runs/
+wandb/
+dataset_report.md
+
+# Model checkpoints and export artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Logs and temporary files
+*.log
+*.tmp
