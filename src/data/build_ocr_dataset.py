@@ -62,7 +62,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate OCR crop dataset from plate images.")
     parser.add_argument("--dataset", type=Path, default=Path("dataset"))
     parser.add_argument("--output", type=Path, default=Path("outputs/crops"))
-    parser.add_argument("--width", type=int, default=160)
+    parser.add_argument("--width", type=int, default=224)
     parser.add_argument("--height", type=int, default=48)
     parser.add_argument("--perspective", action="store_true", help="Use CCPD four-point perspective rectification.")
     args = parser.parse_args()
@@ -76,4 +76,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

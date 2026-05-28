@@ -24,11 +24,11 @@ class BidirectionalLSTM(nn.Module):
 class CRNN(nn.Module):
     """CRNN baseline.
 
-    Input shape: B x 3 x 48 x 160
+    Input shape: B x 3 x 48 x W
     Output shape: T x B x C, suitable for torch.nn.CTCLoss
     """
 
-    def __init__(self, num_classes: int, img_height: int = 48, hidden_size: int = 256) -> None:
+    def __init__(self, num_classes: int, img_height: int = 48, hidden_size: int = 256, dropout: float = 0.0) -> None:
         super().__init__()
         if img_height != 48:
             raise ValueError("This baseline expects img_height=48. Adjust CNN pooling before changing it.")
@@ -61,6 +61,7 @@ class CRNN(nn.Module):
         )
         self.rnn = nn.Sequential(
             BidirectionalLSTM(512, hidden_size, hidden_size),
+            nn.Dropout(dropout) if dropout > 0 else nn.Identity(),
             BidirectionalLSTM(hidden_size, hidden_size, num_classes),
         )
 
@@ -70,4 +71,3 @@ class CRNN(nn.Module):
             raise RuntimeError(f"Expected CNN height 1, got {features.shape}")
         features = features.squeeze(2).permute(2, 0, 1)
         return self.rnn(features)
-

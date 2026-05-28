@@ -22,6 +22,9 @@ def main() -> None:
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--cache", default="", help="Use 'ram' or 'disk' to cache images for faster training.")
+    parser.add_argument("--no-amp", action="store_true", help="Disable AMP checks and mixed precision.")
     parser.add_argument("--project", type=Path, default=Path("outputs/detect_train"))
     parser.add_argument("--name", default="plate")
     parser.add_argument("--seed", type=int, default=42)
@@ -44,6 +47,9 @@ def main() -> None:
         imgsz=args.imgsz,
         batch=args.batch,
         device=args.device,
+        workers=args.workers,
+        cache=args.cache or False,
+        amp=not args.no_amp,
         project=str(args.project),
         name=args.name,
         exist_ok=True,
@@ -57,4 +63,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -17,7 +17,7 @@ from src.utils.image_ops import list_images, safe_imread, safe_imwrite
 from src.utils.logger import setup_logger
 
 
-def resize_pad(image: np.ndarray, target_size: tuple[int, int] = (160, 48), pad_value: int = 114) -> np.ndarray:
+def resize_pad(image: np.ndarray, target_size: tuple[int, int] = (224, 48), pad_value: int = 114) -> np.ndarray:
     """Resize image to target_size while preserving aspect ratio.
 
     Args:
@@ -44,7 +44,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Resize and pad images to a fixed plate OCR size.")
     parser.add_argument("--input-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--width", type=int, default=160)
+    parser.add_argument("--width", type=int, default=224)
     parser.add_argument("--height", type=int, default=48)
     args = parser.parse_args()
 
@@ -64,4 +64,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

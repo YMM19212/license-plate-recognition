@@ -43,6 +43,8 @@ def list_images(root: Path) -> list[Path]:
 
 def safe_imread(path: Path) -> np.ndarray | None:
     """Read an image from a possibly non-ASCII path."""
+    if not path.exists():
+        return None
     data = np.fromfile(str(path), dtype=np.uint8)
     if data.size == 0:
         return None
@@ -136,9 +138,50 @@ def clamp_bbox(bbox: Iterable[float], width: int, height: int, pad: int = 0) -> 
     )
 
 
+def expand_bbox(
+    bbox: Iterable[float],
+    width: int,
+    height: int,
+    pad_x_ratio: float = 0.0,
+    pad_y_ratio: float = 0.0,
+    min_pad_x: int = 0,
+    min_pad_y: int = 0,
+) -> tuple[int, int, int, int]:
+    """Expand an xyxy bbox by relative padding and clamp to image boundaries."""
+    x1, y1, x2, y2 = [float(v) for v in bbox]
+    bw = max(1.0, x2 - x1)
+    bh = max(1.0, y2 - y1)
+    pad_x = max(float(min_pad_x), bw * pad_x_ratio)
+    pad_y = max(float(min_pad_y), bh * pad_y_ratio)
+    return clamp_bbox((x1 - pad_x, y1 - pad_y, x2 + pad_x, y2 + pad_y), width, height)
+
+
+def expand_bbox_sides(
+    bbox: Iterable[float],
+    width: int,
+    height: int,
+    left_ratio: float = 0.0,
+    right_ratio: float = 0.0,
+    top_ratio: float = 0.0,
+    bottom_ratio: float = 0.0,
+    min_left: int = 0,
+    min_right: int = 0,
+    min_top: int = 0,
+    min_bottom: int = 0,
+) -> tuple[int, int, int, int]:
+    """Expand an xyxy bbox with independent padding per side."""
+    x1, y1, x2, y2 = [float(v) for v in bbox]
+    bw = max(1.0, x2 - x1)
+    bh = max(1.0, y2 - y1)
+    left = max(float(min_left), bw * left_ratio)
+    right = max(float(min_right), bw * right_ratio)
+    top = max(float(min_top), bh * top_ratio)
+    bottom = max(float(min_bottom), bh * bottom_ratio)
+    return clamp_bbox((x1 - left, y1 - top, x2 + right, y2 + bottom), width, height)
+
+
 def draw_label(image: np.ndarray, bbox: tuple[int, int, int, int], text: str, color: tuple[int, int, int]) -> None:
     """Draw a detection box and ASCII-safe text with OpenCV."""
     x1, y1, x2, y2 = bbox
     cv2.rectangle(image, (x1, y1), (x2, y2), color, 2)
     cv2.putText(image, text, (x1, max(20, y1 - 8)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, 2, cv2.LINE_AA)
-

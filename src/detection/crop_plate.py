@@ -41,7 +41,7 @@ def main() -> None:
     parser.add_argument("--detections", type=Path, default=Path("outputs/detections.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/crops/test_detected"))
     parser.add_argument("--label-file", type=Path, default=Path("outputs/crops/test_detected_labels.txt"))
-    parser.add_argument("--width", type=int, default=160)
+    parser.add_argument("--width", type=int, default=224)
     parser.add_argument("--height", type=int, default=48)
     parser.add_argument("--pad", type=int, default=2)
     parser.add_argument("--ccpd-fallback", action="store_true", help="Use CCPD filename bbox if detection JSON is missing/empty.")
@@ -89,4 +89,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -23,6 +23,9 @@ dataset_report.md
 *.pth
 *.onnx
 *.engine
+!weights/*.pt
+!weights/*.pth
+!weights/*.md
 
 # Logs and temporary files
 *.log

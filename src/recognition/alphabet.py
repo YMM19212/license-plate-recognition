@@ -6,6 +6,10 @@ PROVINCES = "京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕�
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 DIGITS = "0123456789"
 BLANK_TOKEN = "<blank>"
+PROVINCES_SET = set(PROVINCES)
+LETTERS_SET = set(LETTERS)
+DIGITS_SET = set(DIGITS)
+ALNUM_SET = LETTERS_SET | DIGITS_SET
 
 CHARS = list(dict.fromkeys(list(PROVINCES + LETTERS + DIGITS)))
 IDX_TO_CHAR = [BLANK_TOKEN] + CHARS
@@ -40,4 +44,3 @@ def decode(indices: list[int], collapse_repeats: bool = True) -> str:
 def num_classes() -> int:
     """Return the number of CTC classes including blank."""
     return len(IDX_TO_CHAR)
-

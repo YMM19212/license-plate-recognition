@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>车牌识别推理演示</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Plate Recognition Demo</p>
+          <h1>上传图片，直接返回车牌识别结果</h1>
+          <p class="hero-text">
+            当前页面直接复用项目里的检测 + OCR + beam green8 解码链路，适合展示课程实验最终系统。
+          </p>
+        </div>
+        <div class="hero-panel">
+          <h2>推理配置</h2>
+          <div class="config-grid">
+            <div class="config-item">
+              <span>检测权重</span>
+              <code>{{ config.det_weight }}</code>
+            </div>
+            <div class="config-item">
+              <span>OCR 权重</span>
+              <code>{{ config.rec_weight }}</code>
+            </div>
+            <div class="config-item">
+              <span>设备</span>
+              <code>{{ config.device }}</code>
+            </div>
+            <div class="config-item">
+              <span>输入尺寸</span>
+              <code>{{ config.img_size }}</code>
+            </div>
+            <div class="config-item">
+              <span>解码</span>
+              <code>{{ config.decode_method }} / beam={{ config.beam_width }}</code>
+            </div>
+            <div class="config-item">
+              <span>模式</span>
+              <code>{{ config.plate_mode }}</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {% if not ready %}
+      <section class="banner warning">
+        <strong>启动配置不完整：</strong>
+        <ul>
+          {% for issue in issues %}
+          <li><code>{{ issue }}</code></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="workspace">
+        <form id="infer-form" class="upload-panel">
+          <label class="dropzone" for="files">
+            <input id="files" name="files" type="file" accept="image/*" multiple {% if not ready %}disabled{% endif %} />
+            <span class="dropzone-title">选择或拖入多张车牌图片</span>
+            <span class="dropzone-subtitle">支持 JPG / PNG / WEBP，适合批量演示 5 到 20 张图片。</span>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary-button" {% if not ready %}disabled{% endif %}>开始推理</button>
+            <p id="status" class="status-text">等待上传</p>
+          </div>
+        </form>
+
+        <section id="summary" class="summary-panel empty">
+          <h2>本次推理摘要</h2>
+          <p>上传图片后，这里会显示处理耗时、检测到的图片数，以及在带标注命名图片上的准确率。</p>
+        </section>
+      </section>
+
+      <section id="results" class="results-grid"></section>
+    </main>
+
+    <template id="summary-template">
+      <div class="summary-grid">
+        <article class="metric-card">
+          <span class="metric-label">图片数量</span>
+          <strong class="metric-value" data-key="total_images"></strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">检测到车牌</span>
+          <strong class="metric-value" data-key="detected_images"></strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">总耗时</span>
+          <strong class="metric-value" data-key="elapsed_seconds"></strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">平均每张</span>
+          <strong class="metric-value" data-key="avg_seconds_per_image"></strong>
+        </article>
+      </div>
+      <div class="evaluation-panel" data-role="evaluation"></div>
+    </template>
+
+    <template id="result-template">
+      <article class="result-card">
+        <div class="result-header">
+          <div>
+            <p class="result-name" data-key="filename"></p>
+            <p class="result-plate" data-key="best_plate"></p>
+          </div>
+          <span class="result-badge" data-key="status"></span>
+        </div>
+        <div class="result-images">
+          <figure>
+            <img alt="原图" data-key="original_url" />
+            <figcaption>原图</figcaption>
+          </figure>
+          <figure>
+            <img alt="结果图" data-key="visualization_url" />
+            <figcaption>检测与识别结果</figcaption>
+          </figure>
+        </div>
+        <div class="detection-list" data-role="detections"></div>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
